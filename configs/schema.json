@@ -1,0 +1,28 @@
+{
+  "description": "Schema for a student record validated by RecordValidator. Documentation only: the validator does not read this file.",
+  "required_fields": {
+    "name": {
+      "type": "string",
+      "constraints": "non-empty after stripping whitespace"
+    },
+    "age": {
+      "type": "integer",
+      "minimum": 18,
+      "maximum": 65
+    },
+    "gpa": {
+      "type": "float",
+      "minimum": 0.0,
+      "maximum": 4.0
+    },
+    "skills": {
+      "type": "list",
+      "items": "string",
+      "constraints": "may be empty; empty strings are allowed"
+    }
+  },
+  "notes": [
+    "minimum and maximum are inclusive",
+    "valid age or gpa values close to a limit are logged as warnings"
+  ]
+}
