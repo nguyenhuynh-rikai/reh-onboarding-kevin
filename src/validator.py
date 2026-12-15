@@ -1,6 +1,10 @@
+import logging
 from typing import Any
 
 RANGES = {"age": (18, 65), "gpa": (0.0, 4.0)}
+# A valid value this close to either limit triggers a warning.
+NEAR_BOUNDARY_MARGIN = {"age": 2, "gpa": 0.2}
+logger = logging.getLogger(__name__)
 
 
 class RecordValidationError(ValueError):
@@ -63,6 +67,19 @@ class RecordValidator:
                             f"All skills must be strings, got {type(skill).__name__}"
                         )
 
+            if field in RANGES and isinstance(value, (int, float)):
+                low, high = RANGES[field]
+                margin = NEAR_BOUNDARY_MARGIN[field]
+                if value - low <= margin or high - value <= margin:
+                    logger.warning(
+                        "Field '%s' is near the boundary (%s..%s): %s",
+                        field,
+                        low,
+                        high,
+                        value,
+                    )
+
             cleaned[field] = value
 
+        logger.info("Record validated successfully")
         return cleaned
