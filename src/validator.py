@@ -34,5 +34,25 @@ class RecordValidator:
                 raise RecordValidationError(
                     f"Field '{field}' must be of type {expected_type.__name__}, got {type(value).__name__}"
                 )
+
+            if isinstance(value, str):
+                value = value.strip()
+                if not value:
+                    raise RecordValidationError(f"Field '{field}' cannot be empty")
+
+            elif field == "age" and (value < 18 or value > 65):
+                raise RecordValidationError(
+                    f"Field '{field}' must be between 18 and 65"
+                )
+
+            elif field == "gpa" and (value < 0.0 or value > 4.0):
+                raise RecordValidationError(
+                    f"Field '{field}' must be between 0.0 and 4.0"
+                )
+
+            if field == "skills" and not isinstance(value, list):
+                raise RecordValidationError(f"Field '{field}' must be a list")
+
             cleaned[field] = value
+
         return cleaned
