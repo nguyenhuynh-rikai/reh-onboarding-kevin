@@ -40,8 +40,8 @@ def test_missing_required_field_raises_error(validator, sample_valid_record):
 
 
 # Test 3
-def test_invalid_age_bounds_raises_error(validator, sample_valid_record):
-    sample_valid_record["age"] = 200
+def test_invalid_age_boundary_raises_error(validator, sample_valid_record):
+    sample_valid_record["age"] = 66
     with pytest.raises(RecordValidationError) as excinfo:
         validator.validate(sample_valid_record)
     assert "Field 'age' must be between" in str(excinfo.value)
@@ -49,7 +49,7 @@ def test_invalid_age_bounds_raises_error(validator, sample_valid_record):
 
 # Test 3.5
 def test_invalid_age_lower_bounds_raises_error(validator, sample_valid_record):
-    sample_valid_record["age"] = -5
+    sample_valid_record["age"] = 17
     with pytest.raises(RecordValidationError) as excinfo:
         validator.validate(sample_valid_record)
     assert "Field 'age' must be between" in str(excinfo.value)
@@ -57,7 +57,7 @@ def test_invalid_age_lower_bounds_raises_error(validator, sample_valid_record):
 
 # Test 4
 def test_invalid_gpa_range_raises_error(validator, sample_valid_record):
-    sample_valid_record["gpa"] = 5.0
+    sample_valid_record["gpa"] = 4.1
     with pytest.raises(RecordValidationError) as excinfo:
         validator.validate(sample_valid_record)
     assert "Field 'gpa' must be between" in str(excinfo.value)
@@ -65,7 +65,7 @@ def test_invalid_gpa_range_raises_error(validator, sample_valid_record):
 
 # Test 4.5
 def test_invalid_gpa_lower_range_raises_error(validator, sample_valid_record):
-    sample_valid_record["gpa"] = -1.0
+    sample_valid_record["gpa"] = -0.1
     with pytest.raises(RecordValidationError) as excinfo:
         validator.validate(sample_valid_record)
     assert "Field 'gpa' must be between" in str(excinfo.value)
@@ -77,3 +77,22 @@ def test_skills_type_validation(validator, sample_valid_record):
     with pytest.raises(RecordValidationError) as excinfo:
         validator.validate(sample_valid_record)
     assert "All skills must be strings" in str(excinfo.value)
+
+
+# Test 5.5
+def test_skills_not_a_list_raises_error(validator, sample_valid_record):
+    sample_valid_record["skills"] = "Python"  # A string, not a list
+    with pytest.raises(RecordValidationError) as excinfo:
+        validator.validate(sample_valid_record)
+    assert "Field 'skills' must be of type list" in str(excinfo.value)
+
+
+# Test 6: limits are inclusive, so values exactly on the boundary are valid
+@pytest.mark.parametrize(
+    "field, value",
+    [("age", 18), ("age", 65), ("gpa", 0.0), ("gpa", 4.0)],
+)
+def test_boundary_values_pass(validator, sample_valid_record, field, value):
+    sample_valid_record[field] = value
+    result = validator.validate(sample_valid_record)
+    assert result[field] == value
