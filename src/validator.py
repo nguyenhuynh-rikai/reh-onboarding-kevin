@@ -58,11 +58,10 @@ class RecordValidator:
 
             if field == "skills":
                 for skill in value:
-                    if not isinstance(skill, str) or not skill.strip():
+                    if not isinstance(skill, str):
                         raise RecordValidationError(
-                            f"All skills must be non-empty strings, got {type(skill).__name__}"
+                            f"All skills must be strings, got {type(skill).__name__}"
                         )
-                raise RecordValidationError(f"Field '{field}' must be a list")
 
             cleaned[field] = value
 
