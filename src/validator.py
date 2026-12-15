@@ -14,6 +14,18 @@ class RecordValidationError(ValueError):
 
 
 class RecordValidator:
+    """
+    Validate records (dicts) against a schema of required fields and types.
+
+    Beyond the type check, string fields must be non-empty after stripping
+    whitespace, "age" must be within 18..65 and "gpa" within 0.0..4.0
+    (both inclusive), and every item in "skills" must be a string. Valid
+    values close to a limit are logged as warnings.
+
+    Args:
+        required_fields (dict): Maps each required field name to its type.
+    """
+
     def __init__(self, required_fields: dict[str, type]):
         self.required_fields = required_fields
 
