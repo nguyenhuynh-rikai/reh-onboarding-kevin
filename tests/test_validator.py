@@ -1,6 +1,6 @@
 import pytest
 
-from src.validator import RecordValidator
+from src.validator import RecordValidationError, RecordValidator
 
 
 @pytest.fixture
@@ -25,6 +25,55 @@ def sample_valid_record():
     }
 
 
+# Test 1
 def test_valid_record_passes(validator, sample_valid_record):
     result = validator.validate(sample_valid_record)
     assert result == sample_valid_record
+
+
+# Test 2
+def test_missing_required_field_raises_error(validator, sample_valid_record):
+    del sample_valid_record["name"]
+    with pytest.raises(RecordValidationError) as excinfo:
+        validator.validate(sample_valid_record)
+    assert "Missing required field: name" in str(excinfo.value)
+
+
+# Test 3
+def test_invalid_age_bounds_raises_error(validator, sample_valid_record):
+    sample_valid_record["age"] = 200
+    with pytest.raises(RecordValidationError) as excinfo:
+        validator.validate(sample_valid_record)
+    assert "Field 'age' must be between" in str(excinfo.value)
+
+
+# Test 3.5
+def test_invalid_age_lower_bounds_raises_error(validator, sample_valid_record):
+    sample_valid_record["age"] = -5
+    with pytest.raises(RecordValidationError) as excinfo:
+        validator.validate(sample_valid_record)
+    assert "Field 'age' must be between" in str(excinfo.value)
+
+
+# Test 4
+def test_invalid_gpa_range_raises_error(validator, sample_valid_record):
+    sample_valid_record["gpa"] = 5.0
+    with pytest.raises(RecordValidationError) as excinfo:
+        validator.validate(sample_valid_record)
+    assert "Field 'gpa' must be between" in str(excinfo.value)
+
+
+# Test 4.5
+def test_invalid_gpa_lower_range_raises_error(validator, sample_valid_record):
+    sample_valid_record["gpa"] = -1.0
+    with pytest.raises(RecordValidationError) as excinfo:
+        validator.validate(sample_valid_record)
+    assert "Field 'gpa' must be between" in str(excinfo.value)
+
+
+# Test 5
+def test_skills_type_validation(validator, sample_valid_record):
+    sample_valid_record["skills"] = ["Python", 123]  # Invalid skill type
+    with pytest.raises(RecordValidationError) as excinfo:
+        validator.validate(sample_valid_record)
+    assert "All skills must be strings" in str(excinfo.value)
