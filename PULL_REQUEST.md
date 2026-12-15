@@ -86,12 +86,12 @@ check, ruff, ruff format) also pass on all files.
 
 ### Git history
 
-Output of `git log --graph --oneline --decorate --all` (before the commit that
-adds this file):
+Output of `git log --graph --oneline --decorate --all` (as of commit `b292b65`):
 
 ```
-* 8822924 (HEAD -> feat/data-quality-validator) docs: add schema.json describing record fields and limits and filled README file
-* 436ae6d (origin/feat/data-quality-validator) chore(setup): add pyproject.toml with pytest and ruff config
+* b292b65 (HEAD -> feat/data-quality-validator, origin/feat/data-quality-validator) docs(PULL_REQUEST): add pull request description with verification evidence
+* 8822924 docs: add schema.json describing record fields and limits and filled README file
+* 436ae6d chore(setup): add pyproject.toml with pytest and ruff config
 * 7169d32 chore: add pyproject.toml and configs/schema.json files
 * d6da7cf docs(validator): add RecordValidator class docstring.
 * b1fd702 test(validator): cover boundary values and non-list skills
@@ -110,7 +110,7 @@ adds this file):
 * 122367a docs(ReadMe): add README file
 ```
 
-The branch has 15 commits on top of `main`. A few early messages are loose
+The branch has 16 commits on top of `main`. A few early messages are loose
 (for example `feat(test_validator)` where `test` is the right type, and a typo
 in `67843d2`). They are not worth rewriting after the push, because Squash &
 Merge collapses the branch into one clean commit on `main`.

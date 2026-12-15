@@ -100,6 +100,60 @@ pyproject.toml            Project metadata, pytest and ruff settings
 PULL_REQUEST.md           Pull request description
 ```
 
+## Verification
+
+Output of `pytest -v`:
+
+```
+==================================================================== test session starts =====================================================================
+platform win32 -- Python 3.12.10, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\kyoga\reh-onboarding-kevin\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\kyoga\reh-onboarding-kevin
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.15.1
+collected 12 items
+
+tests/test_validator.py::test_valid_record_passes PASSED                                                                                                [  8%]
+tests/test_validator.py::test_missing_required_field_raises_error PASSED                                                                                [ 16%]
+tests/test_validator.py::test_invalid_age_boundary_raises_error PASSED                                                                                  [ 25%]
+tests/test_validator.py::test_invalid_age_lower_bounds_raises_error PASSED                                                                              [ 33%]
+tests/test_validator.py::test_invalid_gpa_range_raises_error PASSED                                                                                     [ 41%]
+tests/test_validator.py::test_invalid_gpa_lower_range_raises_error PASSED                                                                               [ 50%]
+tests/test_validator.py::test_skills_type_validation PASSED                                                                                             [ 58%]
+tests/test_validator.py::test_skills_not_a_list_raises_error PASSED                                                                                     [ 66%]
+tests/test_validator.py::test_boundary_values_pass[age-18] PASSED                                                                                       [ 75%]
+tests/test_validator.py::test_boundary_values_pass[age-65] PASSED                                                                                       [ 83%]
+tests/test_validator.py::test_boundary_values_pass[gpa-0.0] PASSED                                                                                      [ 91%]
+tests/test_validator.py::test_boundary_values_pass[gpa-4.0] PASSED                                                                                      [100%]
+
+===================================================================== 12 passed in 0.03s =====================================================================
+```
+
+Output of `git log --graph --oneline --decorate --all` (as of commit `b292b65`):
+
+```
+* b292b65 (HEAD -> feat/data-quality-validator, origin/feat/data-quality-validator) docs(PULL_REQUEST): add pull request description with verification evidence
+* 8822924 docs: add schema.json describing record fields and limits and filled README file
+* 436ae6d chore(setup): add pyproject.toml with pytest and ruff config
+* 7169d32 chore: add pyproject.toml and configs/schema.json files
+* d6da7cf docs(validator): add RecordValidator class docstring.
+* b1fd702 test(validator): cover boundary values and non-list skills
+* 6f9b7ec feat(test_validator): add tests for invalid age,gpa and skill ranges
+* 3357763 feat(test_validator): add fixtures and Test 1
+* a2df30f chore: add test_validator.py
+* 37adc79 feat(validator): add info log on success and warnings near-boundaries
+* 9f63143 fix(validator): stop rejecting valid skills lists
+* 67843d2 feat(validator): add skills type chek and centralise age/gpa ranges
+* b8f0c57 feat(validator): add empty string, age and gpa range checks
+* c874359 chore: add __init__.py in tests folder
+* 2b4f96c feat(validator): add RecordValidator with required field and type checks, add RecordValidator exception
+* dfa8f2e chore: add src, tests and configs folders
+* f7494ae (origin/main, origin/HEAD, main) chore: set up pre-commit hooks
+* ed4b9e7 chore: initialise repository with readme and gitignore
+* 122367a docs(ReadMe): add README file
+```
+
 ## Contributing
 
 Work happens on a feature branch (for example `feat/data-quality-validator`)
