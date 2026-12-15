@@ -1,5 +1,7 @@
 from typing import Any
 
+RANGES = {"age": (18, 65), "gpa": (0.0, 4.0)}
+
 
 class RecordValidationError(ValueError):
     """
@@ -40,17 +42,26 @@ class RecordValidator:
                 if not value:
                     raise RecordValidationError(f"Field '{field}' cannot be empty")
 
-            elif field == "age" and (value < 18 or value > 65):
+            elif field == "age" and (
+                value < RANGES["age"][0] or value > RANGES["age"][1]
+            ):
                 raise RecordValidationError(
-                    f"Field '{field}' must be between 18 and 65"
+                    f"Field '{field}' must be between {RANGES['age'][0]} and {RANGES['age'][1]}"
                 )
 
-            elif field == "gpa" and (value < 0.0 or value > 4.0):
+            elif field == "gpa" and (
+                value < RANGES["gpa"][0] or value > RANGES["gpa"][1]
+            ):
                 raise RecordValidationError(
-                    f"Field '{field}' must be between 0.0 and 4.0"
+                    f"Field '{field}' must be between {RANGES['gpa'][0]} and {RANGES['gpa'][1]}"
                 )
 
-            if field == "skills" and not isinstance(value, list):
+            if field == "skills":
+                for skill in value:
+                    if not isinstance(skill, str) or not skill.strip():
+                        raise RecordValidationError(
+                            f"All skills must be non-empty strings, got {type(skill).__name__}"
+                        )
                 raise RecordValidationError(f"Field '{field}' must be a list")
 
             cleaned[field] = value
