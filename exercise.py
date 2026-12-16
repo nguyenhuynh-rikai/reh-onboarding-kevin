@@ -75,13 +75,16 @@
 # print(initials)
 
 # Task 17 Format Percentages
-float = float(input("Please input a decimal number below 1: "))
-print(str(float * 100) + "%")
+percent = float(input("Please input a decimal number below 1: "))
+print(str(percent * 100) + "%")
 
 # Task 18 Type Casting Float
-
+num = input("Please input a decimal number: ")
+num = float(num) * 2
+print(num)
 
 # Task 19 Chained Slicing & Case
-
+text19 = input("Please input text longer than 4 characters: ")
+print(text19[0:4].lower())
 
 # Task 20 Split String
