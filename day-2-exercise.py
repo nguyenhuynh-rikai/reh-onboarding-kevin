@@ -121,3 +121,12 @@ if uname == "admin" and password == "123":
     print("Access Granted")
 else:
     print("Access Denied")
+
+# Task 14 Speeding Fine
+speed = int(input("Input the speed you were going: "))
+if speed < 81:
+    print("$0 fine")
+elif speed < 101:
+    print("$100 fine")
+else:
+    print("$200 fine")
