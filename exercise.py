@@ -6,3 +6,9 @@ print("Hello, " + name + "!")
 number = input("Please enter a number: ")
 number = int(number) + 5
 print(number)
+
+# Task 3 Tip Calculator
+bill_amount = float(input("Please enter the bill amount:"))
+tip_percentage = float(input("Please enter the tip percentage:"))
+tip_amount = bill_amount * (tip_percentage / 100)
+print(tip_amount)
