@@ -93,3 +93,14 @@ if firstNum < 0 and secondNum < 0:
     print(False)
 else:
     print(True)
+
+# Task 11 Grade Converter
+grade = int(input("Input a score out of 100: "))
+if grade >= 90:
+    print("A")
+elif grade >= 80:
+    print("B")
+elif grade >= 70:
+    print("C")
+else:
+    print("F")
