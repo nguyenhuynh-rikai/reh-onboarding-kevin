@@ -104,3 +104,12 @@ elif grade >= 70:
     print("C")
 else:
     print("F")
+
+# Task 12 Valid Triangle
+side1 = int(input("Input first side length: "))
+side2 = int(input("Input second side length: "))
+side3 = int(input("Input third side length: "))
+if side1 + side2 > side3 and side1 + side3 > side2 and side2 + side3 > side1:
+    print("Valid triangle")
+else:
+    print("Invalid triangle")
