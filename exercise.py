@@ -24,3 +24,7 @@ print(text.lower())
 # Task 6 Strip Whitespace
 text = input("Please enter text with whitespace: ")
 print(text.strip())
+
+# Task 7 String Replace
+text = input("Please enter text containing the word apple: ")
+print(text.replace("apple", "banana"))
