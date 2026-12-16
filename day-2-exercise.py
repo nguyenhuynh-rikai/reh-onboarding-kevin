@@ -48,3 +48,15 @@ elif op == "/" and num2 == 0:
     print("Cannot divide by zero")
 else:
     print(operations[op](num1, num2))
+
+# Task 6 Max of Three
+first = int(input("Input first number: "))
+second = int(input("Input second number: "))
+third = int(input("Input third number: "))
+
+if first > second and first > third:
+    print(first)
+elif second > first and second > third:
+    print(second)
+else:
+    print(third)
