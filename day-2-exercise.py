@@ -1,62 +1,70 @@
-# Task 1 Even or Odd
-num = int(input("Input an integer: "))
-if num % 2 == 0:
-    print("Even")
+# # Task 1 Even or Odd
+# num = int(input("Input an integer: "))
+# if num % 2 == 0:
+#     print("Even")
+# else:
+#     print("Odd")
+
+# # Task 2 Pass or Fail
+# grade = int(input("Input a score out of 100: "))
+# if grade < 50:
+#     print("Fail")
+# else:
+#     print("Pass")
+
+# # Task 3 Age Category
+# age = int(input("Input your age: "))
+# if age < 12:
+#     print("Child")
+# elif age < 20:
+#     print("Teen")
+# else:
+#     print("Adult")
+
+# # Task 4 Leap Year Check
+# year = int(input("Input a leap year: "))
+# check = False
+# if (year % 4 == 0 and year % 100 != 0) or (year % 100 == 0 and year % 400 == 0):
+#     check = True
+# print(check)
+
+# # Task 5 Simple Calculator
+# import operator
+
+# num1 = float(input("Input first number: "))
+# num2 = float(input("Input second number: "))
+# op = input("Enter an operation: ")
+
+# operations = {
+#     "+": operator.add,
+#     "-": operator.sub,
+#     "*": operator.mul,
+#     "/": operator.truediv,
+# }
+
+# if op not in operations:
+#     print("Unknown operation")
+# elif op == "/" and num2 == 0:
+#     print("Cannot divide by zero")
+# else:
+#     print(operations[op](num1, num2))
+
+# # Task 6 Max of Three
+# first = int(input("Input first number: "))
+# second = int(input("Input second number: "))
+# third = int(input("Input third number: "))
+
+# if first > second and first > third:
+#     print(first)
+# elif second > first and second > third:
+#     print(second)
+# else:
+#     print(third)
+
+# Task 7 Vowel or Consonant
+char = input("Input a single character: ")
+vowels = ["a", "e", "i", "o", "u"]
+if any(vowel in char for vowel in vowels):
+    print("Vowel")
 else:
-    print("Odd")
-
-# Task 2 Pass or Fail
-grade = int(input("Input a score out of 100: "))
-if grade < 50:
-    print("Fail")
-else:
-    print("Pass")
-
-# Task 3 Age Category
-age = int(input("Input your age: "))
-if age < 12:
-    print("Child")
-elif age < 20:
-    print("Teen")
-else:
-    print("Adult")
-
-# Task 4 Leap Year Check
-year = int(input("Input a leap year: "))
-check = False
-if (year % 4 == 0 and year % 100 != 0) or (year % 100 == 0 and year % 400 == 0):
-    check = True
-print(check)
-
-# Task 5 Simple Calculator
-import operator
-
-num1 = float(input("Input first number: "))
-num2 = float(input("Input second number: "))
-op = input("Enter an operation: ")
-
-operations = {
-    "+": operator.add,
-    "-": operator.sub,
-    "*": operator.mul,
-    "/": operator.truediv,
-}
-
-if op not in operations:
-    print("Unknown operation")
-elif op == "/" and num2 == 0:
-    print("Cannot divide by zero")
-else:
-    print(operations[op](num1, num2))
-
-# Task 6 Max of Three
-first = int(input("Input first number: "))
-second = int(input("Input second number: "))
-third = int(input("Input third number: "))
-
-if first > second and first > third:
-    print(first)
-elif second > first and second > third:
-    print(second)
-else:
-    print(third)
+    print("Consonant")
