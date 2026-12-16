@@ -84,3 +84,12 @@ if divisor % 3 == 0 and divisor % 5 == 0:
     print("Divisible by both 3 and 5")
 else:
     print("Not divisible by both 3 and 5")
+
+# Task 10 Logical OR Check
+print("This task checks if either numbers are positive")
+firstNum = int(input("Input first number: "))
+secondNum = int(input("Input second number: "))
+if firstNum < 0 and secondNum < 0:
+    print(False)
+else:
+    print(True)
