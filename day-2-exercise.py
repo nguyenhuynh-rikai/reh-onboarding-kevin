@@ -169,3 +169,14 @@ elif val.lower() == "true":
     print(val)
 else:
     print("Invalid input bruv")
+
+# Task 19 Temperature Advisory
+temperature = int(input("Input the temperature: "))
+if temperature < 0:
+    print("Freezing")
+elif temperature < 15:
+    print("Cold")
+elif temperature < 30:
+    print("Warm")
+else:
+    print("Hot")
