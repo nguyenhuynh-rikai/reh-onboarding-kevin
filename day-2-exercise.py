@@ -68,3 +68,12 @@ if any(vowel in char for vowel in vowels):
     print("Vowel")
 else:
     print("Consonant")
+
+# Task 8 Number Sign
+sign = int(input("Input any signed number: "))
+if sign > 0:
+    print("Positive")
+elif sign < 0:
+    print("Negative")
+else:
+    print("Zero")
