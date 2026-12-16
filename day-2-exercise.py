@@ -42,16 +42,9 @@ operations = {
     "/": operator.truediv,
 }
 
-if op == "+":
-    print(float(num1 + num2))
-elif op == "-":
-    print(float(num1 - num2))
-elif op == "*":
-    print(float(num1 * num2))
-elif op == "/":
-    if num2 == 0:
-        print("Cannot divide by zero")
-    else:
-        print(float(num1 / num2))
-else:
+if op not in operations:
     print("Unknown operation")
+elif op == "/" and num2 == 0:
+    print("Cannot divide by zero")
+else:
+    print(operations[op](num1, num2))
