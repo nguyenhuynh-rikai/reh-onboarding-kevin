@@ -15,10 +15,12 @@ print(tip_amount)
 
 # Task 4 Upper Case Conversion
 text = input("Please enter lowercased text: ")
-upper_text = text.upper()
-print(upper_text)
+print(text.upper())
 
 # Task 5 Lower Case Conversion
 text = input("Please enter uppercased text: ")
-lower_text = text.lower()
-print(lower_text)
+print(text.lower())
+
+# Task 6 Strip Whitespace
+text = input("Please enter text with whitespace: ")
+print(text.strip())
