@@ -53,3 +53,7 @@ print(text[2:5])
 name = input("Please input a name: ")
 score = input("Please input a score: ")
 print(f"{name} scored a {score}")
+
+# Task 14 Check Substring
+text = input("Please input text (may have the word code): ")
+print("code" in text)
