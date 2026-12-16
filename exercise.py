@@ -88,3 +88,7 @@ text19 = input("Please input text longer than 4 characters: ")
 print(text19[0:4].lower())
 
 # Task 20 Split String
+list_of_stuff = input("Please input a list of anything, separated by commas: ")
+real_list = [item.strip() for item in list_of_stuff.split(",")]
+
+print(real_list)
