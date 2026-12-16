@@ -130,3 +130,10 @@ elif speed < 101:
     print("$100 fine")
 else:
     print("$200 fine")
+
+# Task 15 Range Checker
+num15 = int(input("Input any number: "))
+if num15 > 9 and num15 < 21:
+    print(f"{num15} is within 10 and 20")
+else:
+    print(f"{num15} is not within 10 and 20")
