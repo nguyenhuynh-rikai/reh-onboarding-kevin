@@ -40,3 +40,7 @@ print(text[0:3])
 # Task 10 String Slicing Last Three
 text = input("Please input text longer than 3 characters: ")
 print(text[-3:])
+
+# Task 11 Reverse String
+text = input("Please input text to be reversed")
+print(text[::-1])
