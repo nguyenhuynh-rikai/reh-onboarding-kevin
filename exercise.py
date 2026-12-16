@@ -63,19 +63,20 @@
 # char = input("Please input a single character: ")
 # print(text.count(char))
 
-# Task 16 String Initials
-full_name = input("Please input your full name: ")
-initials = full_name[0].upper()
+# # Task 16 String Initials
+# full_name = input("Please input your full name: ")
+# initials = full_name[0].upper()
 
-for i, char in enumerate(full_name):
-    if char == " ":
-        initials += "."
-        initials += full_name[i + 1].upper()
+# for i, char in enumerate(full_name):
+#     if char == " ":
+#         initials += "."
+#         initials += full_name[i + 1].upper()
 
-print(initials)
+# print(initials)
 
 # Task 17 Format Percentages
-
+float = float(input("Please input a decimal number below 1: "))
+print(str(float * 100) + "%")
 
 # Task 18 Type Casting Float
 
