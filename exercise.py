@@ -48,3 +48,8 @@ print(text[::-1])
 # Task 12 Middle Slicing
 text = input("Please input text longer than 5 characters: ")
 print(text[2:5])
+
+# Task 13 Formatted F-String
+name = input("Please input a name: ")
+score = input("Please input a score: ")
+print(f"{name} scored a {score}")
