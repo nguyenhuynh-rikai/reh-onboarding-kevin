@@ -44,3 +44,7 @@ print(text[-3:])
 # Task 11 Reverse String
 text = input("Please input text to be reversed")
 print(text[::-1])
+
+# Task 12 Middle Slicing
+text = input("Please input text longer than 5 characters: ")
+print(text[2:5])
