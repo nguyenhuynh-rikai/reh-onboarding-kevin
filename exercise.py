@@ -30,5 +30,13 @@ text = input("Please enter text containing the word apple: ")
 print(text.replace("apple", "banana"))
 
 # Task 8 String Length
-text = input("Please input text: ")
+text = input("Please input text to count length: ")
 print(len(text))
+
+# Task 9 String Slicing First Three
+text = input("Please input text longer than 3 characters: ")
+print(text[0:3])
+
+# Task 10 String Slicing Last Three
+text = input("Please input text longer than 3 characters: ")
+print(text[-3:])
