@@ -28,3 +28,7 @@ print(text.strip())
 # Task 7 String Replace
 text = input("Please enter text containing the word apple: ")
 print(text.replace("apple", "banana"))
+
+# Task 8 String Length
+text = input("Please input text: ")
+print(len(text))
