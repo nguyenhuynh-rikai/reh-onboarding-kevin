@@ -77,3 +77,10 @@ elif sign < 0:
     print("Negative")
 else:
     print("Zero")
+
+# Task 9 Divisibility Rules
+divisor = int(input("Input a number: "))
+if divisor % 3 == 0 and divisor % 5 == 0:
+    print("Divisible by both 3 and 5")
+else:
+    print("Not divisible by both 3 and 5")
