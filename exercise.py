@@ -57,3 +57,22 @@ print(f"{name} scored a {score}")
 # Task 14 Check Substring
 text = input("Please input text (may have the word code): ")
 print("code" in text)
+
+# Task 15 Count Character
+text = input("Please input text: ")
+char = input("Please input a single character: ")
+print(text.count(char))
+
+# Task 16 String Initials
+
+
+# Task 17 Format Percentages
+
+
+# Task 18 Type Casting Float
+
+
+# Task 19 Chained Slicing & Case
+
+
+# Task 20 Split String
